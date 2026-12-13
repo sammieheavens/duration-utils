@@ -6,7 +6,7 @@ def slugify(title):
   return text.strip("-")
 
 def parse_duration(text):
-  match = re.fullmatch(r"(?:(\d+)h)?(?:(\d+)m)?", test.strip())
+  match = re.fullmatch(r"(?:(\d+)h)?(?:(\d+)m)?", text.strip())
   hours = int(match.group(1) or 0)
   minutes = int(match.group(2) or 0)
   return hours * 60 + minutes
