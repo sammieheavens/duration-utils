@@ -7,7 +7,7 @@ def test_slugify_punctuation():
   assert slugify("Ship it, now!") == "ship-it-now"
 
 def test_slugify_trims_spaces():
-  assert slugify(" Teams Notes ") == "team-notes"
+  assert slugify(" Team Notes ") == "team-notes"
 
 def test_duration_hours_and_minutes():
   assert parse_duration("1h30m") == 90
