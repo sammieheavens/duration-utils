@@ -1,3 +1,4 @@
+import pytest
 from app import slugify, parse_duration
 
 def test_slugify_basic():
@@ -17,3 +18,11 @@ def test_duration_minutes_only():
 
 def test_duration_hours_only():
   assert parse_duration("2h") == 120
+
+def test_duration_rejects_text():
+  with pytest.raises(ValueError):
+    parse_duration("abc")
+
+def test_duration_rejects_empty():
+  with pytest.raises(ValueError):
+    parse_duration("")
